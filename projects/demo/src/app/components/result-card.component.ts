@@ -6,6 +6,8 @@ export interface CardVM {
   id: string;
   /** May contain highlight <em> markup, so it is bound via [innerHTML]. */
   title: string;
+  /** The same title read from the raw (non-highlighted) record: plain text, no markup. */
+  plainTitle: string;
   subtitle: string;
   meta: string;
   matchPercent: number | null;
@@ -67,11 +69,11 @@ export class ResultCardComponent {
 
   protected readonly placeholder = COVER_PLACEHOLDER;
 
-  /** Plain-text accessible label for the stretched link (strips the highlight <em> markup). */
-  protected readonly linkLabel = computed(() => {
-    const plain = this.card().title.replace(/<[^>]+>/g, '');
-    return `Open “${plain}” (opens in a new tab)`;
-  });
+  /**
+   * Plain-text accessible label for the stretched link. Built from the raw title rather than
+   * by stripping tags from the highlighted one, so no HTML is ever parsed or sanitized here.
+   */
+  protected readonly linkLabel = computed(() => `Open “${this.card().plainTitle}” (opens in a new tab)`);
 
   /** Swap a broken image for the placeholder (guarded against an error loop). */
   protected onCoverError(event: Event): void {

@@ -285,9 +285,11 @@ export class App {
       const highlighted = (result.fuseJsHighlighted ?? result) as DemoRecord;
       const score = result.fuseJsScore;
       const lang = result['language'];
+      const plainTitle = valueAt(result, mapping.titlePath);
       return {
-        id: `${index}:${valueAt(result, mapping.titlePath)}`,
+        id: `${index}:${plainTitle}`,
         title: valueAt(highlighted, mapping.titlePath),
+        plainTitle,
         subtitle: mapping.subtitlePath ? valueAt(highlighted, mapping.subtitlePath) : '',
         meta: mapping.metaPath ? valueAt(highlighted, mapping.metaPath) : '',
         matchPercent: hasTerm && score !== undefined ? Math.round((1 - score) * 100) : null,
